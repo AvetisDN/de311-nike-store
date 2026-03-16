@@ -6,6 +6,7 @@
   @media (width > 1600px) {
     --fs-base: 18px;
   }
+  font-size: var(--fs-base);
 
   /* Colors */
   --mist-50: oklch(98.7% 0.002 197.1);
@@ -19,17 +20,45 @@
   --mist-800: oklch(27.5% 0.011 216.9);
   --mist-900: oklch(21.8% 0.008 223.9);
   --mist-950: oklch(14.8% 0.004 228.8);
+  --amber-500: oklch(76.9% 0.188 70.08);
+  --amber-400: oklch(82.8% 0.189 84.429);
+  --red-500: oklch(63.7% 0.237 25.331);
+  --teal-500: oklch(70.4% 0.14 182.503);
+  --indigo-500: oklch(58.5% 0.233 277.117);
 
   /* Token */
   --body-bg: var(--mist-200);
   --text-main: var(--mist-700);
   --text-title: var(--mist-600);
-  --text-muted: var(--mist-400);
+  --text-muted: var(--mist-500);
   --navbar-bg: var(--mist-100);
   --navbar-border: var(--mist-300);
   --navbar-logo: var(--mist-600);
   --navbar-menu-item: var(--mist-700);
   --navbar-menu-icon: var(--mist-800);
+
+  --hero-gradient-start: var(--mist-400);
+  --hero-gradient-end: var(--mist-200);
+  --hero-logo-opacity: 0.15;
+  --hero-bullet-bg: var(--mist-300);
+  --hero-bullet-border: var(--mist-500);
+  --hero-bullet-active-bg: var(--mist-200);
+  --hero-bullet-active-border: var(--mist-500);
+  --hero-bullet-title-bg: rgba(255, 255, 255, 0.2);
+
+  --card-bg: var(--mist-100);
+  --card-title: var(--mist-600);
+  --card-stars: var(--amber-500);
+  --card-rating: var(--mist-400);
+  --card-price: var(--mist-700);
+  --card-price-old: var(--mist-400);
+  --card-btn-bg: var(--mist-500);
+  --card-btn-hover-bg: var(--mist-600);
+  --card-btn-text: var(--mist-100);
+  --card-badge-sale: var(--red-500);
+  --card-badge-top: var(--teal-500);
+  --card-badge-new: var(--indigo-500);
+  --card-badge-text: var(--mist-50);
 
   @media (prefers-color-scheme: dark) {
     /* Token */
@@ -42,15 +71,34 @@
     --navbar-logo: var(--mist-300);
     --navbar-menu-item: var(--mist-300);
     --navbar-menu-icon: var(--mist-300);
+
+    --hero-gradient-start: var(--mist-900);
+    --hero-gradient-end: var(--mist-950);
+    --hero-logo-opacity: 0.15;
+    --hero-bullet-bg: var(--mist-900);
+    --hero-bullet-border: var(--mist-700);
+    --hero-bullet-active-bg: var(--mist-950);
+    --hero-bullet-active-border: var(--mist-500);
+    --hero-bullet-title-bg: rgba(0, 0, 0, 0.2);
+
+    --card-bg: var(--mist-900);
+    --card-title: var(--mist-400);
+    --card-stars: var(--amber-400);
+    --card-rating: var(--mist-600);
+    --card-price: var(--mist-400);
+    --card-price-old: var(--mist-600);
+    --card-btn-bg: var(--mist-300);
+    --card-btn-hover-bg: var(--mist-400);
+    --card-btn-text: var(--mist-900);
   }
 }
 
 body {
   font-family: var(--font-main);
-  font-size: var(--fs-base);
   line-height: 1.5;
   background-color: var(--body-bg);
   color: var(--text-main);
+  overflow-x: hidden;
 }
 
 h1,
@@ -151,7 +199,7 @@ h4 {
   z-index: 10;
 
   @media (width >= 1280px) {
-    padding: 1.25rem 0;
+    padding: 1rem 0;
   }
 
   .container {
@@ -261,6 +309,239 @@ h4 {
         .menu-link {
           background-color: var(--navbar-menu-item);
           color: var(--navbar-bg);
+        }
+      }
+    }
+  }
+}
+
+.hero {
+  /* display: none; */
+  padding: 1rem 0;
+  height: calc(100vh - 82px);
+  /* overflow: hidden; */
+  background-image: radial-gradient(
+    farthest-side at 0 0,
+    var(--hero-gradient-start) 0%,
+    var(--hero-gradient-end)
+  );
+  @media (width <= 960px) {
+    display: none;
+  }
+
+  .bg-image {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: var(--hero-logo-opacity);
+    img {
+      rotate: -8deg;
+      user-select: none;
+      pointer-events: none;
+      filter: invert();
+      @media (prefers-color-scheme: dark) {
+        filter: none;
+      }
+    }
+  }
+
+  .glide {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    .glide__track {
+      flex-grow: 1;
+      padding-bottom: 5rem;
+      .glide__slides {
+        height: 100%;
+        .glide__slide {
+          display: flex;
+          .container {
+            display: flex;
+            align-items: center;
+            .slogan {
+              font-size: 6rem;
+              font-weight: 200;
+              line-height: 1;
+              opacity: 0.75;
+            }
+            .image {
+              flex-grow: 1;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              img {
+                width: 80%;
+                height: 80%;
+                object-fit: contain;
+                rotate: -25deg;
+                translate: 0 -10%;
+              }
+            }
+            .info {
+              min-width: 200px;
+              text-align: right;
+              h2 {
+                opacity: 0.75;
+              }
+              .price {
+                font-size: 1.75rem;
+                font-weight: 600;
+                color: var(--text-muted);
+              }
+            }
+          }
+        }
+      }
+    }
+    .glide__bullets {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      padding: 0 1rem;
+      .glide__bullet {
+        width: auto;
+        height: 160px;
+        border-radius: 0.5rem;
+        background-color: var(--hero-bullet-bg);
+        outline: none;
+        margin: 0;
+        border: 2px solid var(--hero-bullet-bg);
+        transition: 0.4s ease;
+        box-shadow: none;
+        &:hover {
+          border: 2px solid var(--hero-bullet-border);
+        }
+        &.glide__bullet--active {
+          border: 2px solid var(--hero-bullet-active-border);
+          background-color: var(--hero-bullet-active-bg);
+        }
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        }
+        .title {
+          position: absolute;
+          width: 100%;
+          top: 0;
+          left: 0;
+          padding: 1.25rem 0.75rem;
+          background-color: var(--hero-bullet-title-bg);
+          backdrop-filter: blur(5px);
+          border-radius: 0.25rem;
+          line-height: 1;
+        }
+      }
+    }
+  }
+}
+
+.products {
+  padding: 4rem 0;
+  h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1rem;
+    .product-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--card-bg);
+      padding: 1rem;
+      border-radius: 0.25rem;
+      gap: 1rem;
+      .card-image {
+        display: flex;
+        img {
+          width: 100%;
+          height: 16rem;
+          object-fit: contain;
+          object-position: center;
+          border-radius: 0.2rem;
+        }
+        .badge {
+          position: absolute;
+          top: 1rem;
+          left: 1rem;
+          color: var(--card-badge-text);
+          text-transform: uppercase;
+          letter-spacing: 0.02em;
+          font-weight: 600;
+          padding: 0.25rem 0.5rem;
+          border-radius: 0.25rem;
+
+          &.sale {
+            background-color: var(--card-badge-sale);
+          }
+          &.top {
+            background-color: var(--card-badge-top);
+          }
+          &.new {
+            background-color: var(--card-badge-new);
+          }
+        }
+      }
+      .card-title {
+        color: var(--card-title);
+        text-align: center;
+      }
+      .card-info {
+        flex-grow: 1;
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: center;
+        .prices {
+          line-height: 1.2;
+          font-weight: 600;
+          .price {
+            color: var(--card-price);
+            font-size: 1.5rem;
+          }
+          .price-old {
+            color: var(--card-price-old);
+            font-size: 1.25rem;
+            text-decoration: line-through;
+            text-decoration-thickness: 2px;
+          }
+        }
+        .rating {
+          display: flex;
+          align-items: baseline;
+          line-height: 1;
+          gap: 0.5rem;
+          color: var(--card-rating);
+          .stars {
+            color: var(--card-stars);
+            display: flex;
+            translate: 0 -1px;
+          }
+        }
+      }
+      .buy-btn {
+        background-color: var(--card-btn-bg);
+        color: var(--card-btn-text);
+        padding: 1.5rem;
+        border-radius: 0.25rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.25rem;
+        font-weight: 500;
+        line-height: 1;
+        transition: 0.3s ease;
+
+        &:hover {
+          background-color: var(--card-btn-hover-bg);
         }
       }
     }

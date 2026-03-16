@@ -1,6 +1,7 @@
 *,
 *::before,
 *::after {
+  box-sizing: border-box;
   position: relative; /* make absolutely positioned elements relative to their parent by default */
   margin: 0;
   min-width: 0; /* prevent flex items from overflowing horizontally */

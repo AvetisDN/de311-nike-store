@@ -10,3 +10,11 @@ if (document.querySelector("#overlay-menu")) {
     overlayMenu.classList.remove("opened");
   });
 }
+
+if (document.querySelector(".glide")) {
+  new Glide(".glide", {
+    type: "slider",
+    rewind: false,
+    gap: 0,
+  }).mount();
+}
